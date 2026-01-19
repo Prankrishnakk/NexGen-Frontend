@@ -10,29 +10,29 @@ function App() {
   const [currentView, setCurrentView] = useState('dashboard');
 
   return (
-    <div className="flex w-full h-screen bg-gradient-to-br from-blue-50 to-blue-100 dark:from-slate-900 dark:to-blue-900 text-gray-800 dark:text-gray-100 transition-colors duration-300 relative overflow-hidden">
+    <div className="flex w-full h-screen bg-blue-600 dark:bg-slate-950 text-white dark:text-gray-100 transition-colors duration-300 relative overflow-hidden">
       {/* Aesthetic Background Grid */}
       <div className="absolute inset-0 pointer-events-none">
         {/* Primary Grid Lines */}
-        <div className="absolute inset-0 opacity-[0.08] dark:opacity-[0.15]"
+        <div className="absolute inset-0 opacity-[0.15] dark:opacity-[0.2]"
           style={{
-            backgroundImage: `linear-gradient(to right, #3b82f6 1px, transparent 1px), linear-gradient(to bottom, #3b82f6 1px, transparent 1px)`,
+            backgroundImage: `linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)`,
             backgroundSize: '60px 60px'
           }}>
         </div>
 
         {/* Subtle Secondary Grid */}
-        <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
+        <div className="absolute inset-0 opacity-[0.05] dark:opacity-[0.1]"
           style={{
-            backgroundImage: `linear-gradient(to right, #3b82f6 1px, transparent 1px), linear-gradient(to bottom, #3b82f6 1px, transparent 1px)`,
+            backgroundImage: `linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)`,
             backgroundSize: '20px 20px'
           }}>
         </div>
 
         {/* Intersection Highlights (Small dots at grid crossings) */}
-        <div className="absolute inset-0 opacity-[0.1] dark:opacity-[0.2]"
+        <div className="absolute inset-0 opacity-[0.2] dark:opacity-[0.3]"
           style={{
-            backgroundImage: `radial-gradient(#3b82f6 1.5px, transparent 1px)`,
+            backgroundImage: `radial-gradient(#ffffff 1.5px, transparent 1px)`,
             backgroundSize: '60px 60px'
           }}>
         </div>
