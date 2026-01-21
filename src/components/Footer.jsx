@@ -3,27 +3,19 @@ import React from 'react';
 const Footer = () => {
     return (
         <div className="w-full relative shadow-inner mt-auto transition-colors duration-300">
-            <div className="bg-blue-800 dark:bg-slate-900 p-8 text-white relative flex items-center justify-between border-t border-blue-700 dark:border-slate-800 overflow-hidden">
+            <div className="bg-blue-800 dark:bg-slate-900 px-4 py-1 text-white relative flex items-center justify-between border-t border-blue-700 dark:border-slate-800 overflow-hidden">
                 {/* Left Side: Logo/Branding */}
-                <div className="flex items-center gap-4 z-10">
-                    <div className="w-12 h-12 border-2 border-white/30 rounded-full flex items-center justify-center text-xl font-serif backdrop-blur-sm bg-white/10 text-white">
-                        NG
-                    </div>
-                    <div>
-                        <h2 className="text-xl font-bold tracking-wide">NexGen Systems</h2>
-                        <p className="text-blue-200 text-xs font-medium">Empowering Business Growth</p>
-                    </div>
+                <div className="flex items-center gap-2 z-10">
+                    <h2 className="text-[10px] font-bold tracking-tight opacity-80 italic">NexGen ERP</h2>
                 </div>
 
                 {/* Right Side: Address & Phone */}
-                <div className="hidden md:flex flex-col items-end gap-1 text-sm text-blue-100 z-10">
-                    <div className="flex items-center gap-2">
-                        <span>123 Business Park, Tech City, Innovation Hub, 560100</span>
-                        <span className="opacity-70">📍</span>
+                <div className="hidden md:flex items-center gap-4 text-[9px] text-blue-200 z-10 opacity-70">
+                    <div className="flex items-center gap-1">
+                        <span>123 Business Park, Bangalore</span>
                     </div>
-                    <div className="flex items-center gap-2">
-                        <span className="font-semibold tracking-wide text-white">+91 98479 97755</span>
-                        <span className="opacity-70">📞</span>
+                    <div className="flex items-center gap-1">
+                        <span className="font-semibold text-white">+91 98479 97755</span>
                     </div>
                 </div>
 

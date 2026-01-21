@@ -171,7 +171,7 @@ const MenuBar = ({ onViewChange }) => {
     };
 
     return (
-        <div className="bg-blue-700 dark:bg-slate-900 border-b border-blue-600 dark:border-slate-800 w-full shadow-lg z-20 relative hidden md:block transition-colors duration-300">
+        <div className="bg-blue-700 dark:bg-slate-900 border-b border-blue-600 dark:border-slate-800 w-full shadow-lg z-40 relative hidden md:block transition-colors duration-300">
             <div className="w-full overflow-x-auto no-scrollbar">
                 <ul className="flex items-center gap-5 px-4 min-w-max">
                     {Object.keys(menuStructure).map((item, index) => (
@@ -181,9 +181,9 @@ const MenuBar = ({ onViewChange }) => {
                             onMouseEnter={(e) => handleMouseEnter(item, e)}
                             onMouseLeave={() => setActiveMenu(null)}
                         >
-                            <div className={`text-xs font-semibold ${activeMenu === item ? 'text-white bg-white/20' : 'text-blue-50'} hover:text-white hover:bg-white/20 rounded-md px-3 py-1.5 cursor-pointer transition-all duration-200 flex items-center gap-1 whitespace-nowrap uppercase tracking-tight dark:text-gray-300 dark:activeMenu:text-white`}>
+                            <div className={`text-[10px] font-bold ${activeMenu === item ? 'text-white bg-white/20' : 'text-blue-50'} hover:text-white hover:bg-white/20 rounded px-2 py-1 cursor-pointer transition-all duration-200 flex items-center gap-1 whitespace-nowrap uppercase tracking-tighter dark:text-gray-300`}>
                                 {item}
-                                <ChevronDown size={12} className={`transition-transform duration-200 ${activeMenu === item ? 'rotate-180' : ''}`} />
+                                <ChevronDown size={10} className={`transition-transform duration-200 ${activeMenu === item ? 'rotate-180' : ''}`} />
                             </div>
                         </li>
                     ))}
@@ -193,20 +193,20 @@ const MenuBar = ({ onViewChange }) => {
             {/* Render Dropdown outside the scrollable area using fixed positioning */}
             {activeMenu && (
                 <div
-                    className="fixed pt-2 w-[420px] animate-fade-in-down z-50 transform -translate-x-1/2"
+                    className="fixed pt-1 w-[320px] animate-fade-in-down z-50 transform -translate-x-1/2"
                     style={{ left: menuPos.left + (menuPos.width / 2), top: menuPos.top }}
                     onMouseEnter={() => setActiveMenu(activeMenu)}
                     onMouseLeave={() => setActiveMenu(null)}
                 >
-                    <div className="bg-white dark:bg-slate-800 rounded-xl shadow-2xl border border-blue-100 dark:border-slate-700 overflow-hidden p-3 grid grid-cols-2 gap-x-2 gap-y-0.5">
+                    <div className="bg-white dark:bg-slate-800 rounded-lg shadow-2xl border border-blue-100 dark:border-slate-700 overflow-hidden p-2 grid grid-cols-2 gap-x-1 gap-y-0">
                         {menuStructure[activeMenu].map((subItem, subIdx) => (
                             <div
                                 key={subIdx}
                                 onClick={() => handleSubItemClick(subItem)}
-                                className="px-3 py-1.5 text-[11px] font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-slate-700 hover:text-blue-700 dark:hover:text-blue-400 cursor-pointer transition-all duration-200 rounded-lg flex items-center gap-2 group"
+                                className="px-2 py-1 text-[10px] font-bold text-gray-700 dark:text-gray-300 hover:bg-blue-600 hover:text-white cursor-pointer transition-all duration-150 rounded flex items-center gap-1.5 group"
                             >
-                                <span className="w-1 h-1 rounded-full bg-blue-200 dark:bg-slate-600 group-hover:bg-blue-600 dark:group-hover:bg-blue-400 transition-colors"></span>
-                                <span>{subItem}</span>
+                                <span className="w-1 h-1 rounded-full bg-blue-400 group-hover:bg-white transition-colors"></span>
+                                <span className="truncate">{subItem}</span>
                             </div>
                         ))}
                     </div>

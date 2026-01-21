@@ -4,10 +4,16 @@ import MenuBar from './components/MenuBar';
 import Dashboard from './components/Dashboard';
 import ProductMaster from './components/ProductMaster';
 import Footer from './components/Footer';
+import Login from './components/Login';
 import './App.css';
 
 function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentView, setCurrentView] = useState('dashboard');
+
+  if (!isLoggedIn) {
+    return <Login onLogin={() => setIsLoggedIn(true)} />;
+  }
 
   return (
     <div className="flex w-full h-screen bg-blue-600 dark:bg-slate-950 text-white dark:text-gray-100 transition-colors duration-300 relative overflow-hidden">
@@ -42,24 +48,25 @@ function App() {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col h-full overflow-hidden w-full">
+      <div className="flex-1 flex flex-col h-full overflow-hidden w-full relative z-10">
         <Header />
         <MenuBar onViewChange={(view) => setCurrentView(view)} />
 
-        {/* Scrollable Content Area */}
-        <div className="flex-1 overflow-y-auto w-full flex flex-col no-scrollbar">
+        <div className="flex-1 w-full flex flex-col overflow-hidden relative">
           {currentView === 'dashboard' ? (
-            <>
+            <div className="flex-1 flex flex-col overflow-hidden">
               <Dashboard />
               <Footer />
-            </>
+            </div>
           ) : currentView === 'product-master' ? (
-            <ProductMaster onBack={() => setCurrentView('dashboard')} />
+            <div className="flex-1 overflow-hidden">
+              <ProductMaster onBack={() => setCurrentView('dashboard')} />
+            </div>
           ) : (
-            <>
+            <div className="flex-1 flex flex-col overflow-hidden">
               <Dashboard />
               <Footer />
-            </>
+            </div>
           )}
         </div>
       </div>
