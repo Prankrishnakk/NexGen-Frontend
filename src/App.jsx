@@ -3,6 +3,7 @@ import Header from './components/Header';
 import MenuBar from './components/MenuBar';
 import Dashboard from './components/Dashboard';
 import ProductMaster from './components/ProductMaster';
+import CompanyMaster from './components/CompanyMaster';
 import Footer from './components/Footer';
 import Login from './components/Login';
 import './App.css';
@@ -61,6 +62,10 @@ function App() {
           ) : currentView === 'product-master' ? (
             <div className="flex-1 overflow-hidden">
               <ProductMaster onBack={() => setCurrentView('dashboard')} />
+            </div>
+          ) : currentView === 'company-master' ? (
+            <div className="flex-1 overflow-hidden">
+              <CompanyMaster onBack={() => setCurrentView('dashboard')} />
             </div>
           ) : (
             <div className="flex-1 flex flex-col overflow-hidden">

@@ -14,6 +14,8 @@ const MenuBar = ({ onViewChange }) => {
     const handleSubItemClick = (subItem) => {
         if (subItem === 'Product Master') {
             onViewChange('product-master');
+        } else if (subItem === 'New Company') {
+            onViewChange('company-master');
         }
         setActiveMenu(null);
     };
