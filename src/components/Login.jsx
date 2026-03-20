@@ -1,145 +1,112 @@
 import React, { useState } from 'react';
-import { User, Lock, Building2, MapPin, ArrowRight, ShieldCheck, Globe } from 'lucide-react';
+import { User, Lock, ArrowRight, ShieldCheck, Fingerprint, Sparkles } from 'lucide-react';
 
 const Login = ({ onLogin }) => {
     const [formData, setFormData] = useState({
         username: '',
-        password: '',
-        company: '',
-        branch: ''
+        password: ''
     });
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        // For demo purposes, we just call onLogin
         onLogin();
     };
 
     return (
-        <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden font-sans">
-            {/* Dynamic Background Image */}
-            <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-[20s] hover:scale-110"
-                style={{ backgroundImage: `url('/erp_login_background.png')` }}
-            >
-                <div className="absolute inset-0 bg-blue-900/40 backdrop-blur-[2px] dark:bg-slate-950/60"></div>
+        <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden font-sans bg-blue-50">
+            {/* Aesthetic Dynamic Background (Same as Dashboard) */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-blue-400/20 rounded-full blur-[120px] animate-pulse"></div>
+                <div className="absolute top-[20%] -right-[5%] w-[35%] h-[35%] bg-blue-400/10 rounded-full blur-[100px] animate-pulse delay-700"></div>
+                <div className="absolute -bottom-[10%] left-[20%] w-[45%] h-[45%] bg-blue-400/15 rounded-full blur-[130px] animate-pulse delay-1000"></div>
+
+
             </div>
 
-            {/* Animated Particles/Shapes */}
-            <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
-                <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-            </div>
+            {/* Login Container */}
+            <div className="relative z-10 w-full max-w-[1000px] flex flex-col md:flex-row backdrop-blur-xl bg-white/40 rounded-[3rem] border border-white shadow-[0_50px_100px_-20px_rgba(0,0,0,0.1)] overflow-hidden mx-4">
 
-            {/* Login Card */}
-            <div className="relative z-10 w-full max-w-md p-8 sm:p-10 mx-4">
-                <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-[2rem] shadow-2xl border border-white/20 dark:border-white/10 p-8 sm:p-10 transition-all duration-500 hover:shadow-blue-500/20">
-
-                    {/* Header/Branding */}
-                    <div className="flex flex-col items-center mb-8">
-                        <div className="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-500/40 mb-4 animate-bounce-slow">
-                            <ShieldCheck size={32} className="text-white" />
+                {/* Left Side: Branding/Visuals */}
+                <div className="w-full md:w-1/2 p-12 flex flex-col justify-between relative overflow-hidden bg-gradient-to-br from-blue-700 to-blue-900 border-r border-white/20">
+                    <div className="relative z-10">
+                        <div className="w-14 h-14 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center mb-8 border border-white/20">
+                            <ShieldCheck size={28} className="text-white" />
                         </div>
-                        <h1 className="text-2xl font-black text-blue-900 dark:text-blue-100 tracking-tight uppercase">NexGen ERP</h1>
-                        <p className="text-blue-600/60 dark:text-blue-400/60 text-[10px] font-bold uppercase tracking-[0.2em]">Secure Enterprise Access</p>
+                        <h2 className="text-4xl font-black text-white leading-tight mb-4 uppercase tracking-tighter">
+                            NexGen-Erp <br /> Enterprise <br /> <span className="text-blue-300">Solutions.</span>
+                        </h2>
+                        <p className="text-blue-100/60 text-[10px] font-black uppercase tracking-[0.3em]">Next-Generation ERP Platform</p>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="space-y-4">
-                        {/* Company Name */}
-                        <div className="relative group">
-                            <label className="text-[9px] font-black text-blue-900/40 dark:text-blue-100/40 uppercase tracking-widest ml-1 mb-1 block">Company Name</label>
-                            <div className="relative">
-                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-blue-500/50 group-focus-within:text-blue-600 transition-colors">
-                                    <Building2 size={18} />
-                                </span>
-                                <input
-                                    type="text"
-                                    required
-                                    placeholder="Enter company name..."
-                                    className="w-full pl-12 pr-4 py-3 bg-blue-50/50 dark:bg-slate-800/50 border border-blue-100 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-800 outline-none transition-all font-semibold text-sm text-blue-900 dark:text-white"
-                                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                                />
+                    <div className="relative z-10 space-y-6">
+                        <div className="flex items-center gap-4 text-white/90">
+                            <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center border border-white/10">
+                                <Sparkles size={18} />
                             </div>
+                            <span className="text-[11px] font-black uppercase tracking-widest">AI-Driven Insights</span>
                         </div>
-
-                        {/* Branch Name */}
-                        <div className="relative group">
-                            <label className="text-[9px] font-black text-blue-900/40 dark:text-blue-100/40 uppercase tracking-widest ml-1 mb-1 block">Branch Office</label>
-                            <div className="relative">
-                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-blue-500/50 group-focus-within:text-blue-600 transition-colors">
-                                    <MapPin size={18} />
-                                </span>
-                                <input
-                                    type="text"
-                                    required
-                                    placeholder="Select branch..."
-                                    className="w-full pl-12 pr-4 py-3 bg-blue-50/50 dark:bg-slate-800/50 border border-blue-100 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-800 outline-none transition-all font-semibold text-sm text-blue-900 dark:text-white"
-                                    onChange={(e) => setFormData({ ...formData, branch: e.target.value })}
-                                />
+                        <div className="flex items-center gap-4 text-white/90">
+                            <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center border border-white/10">
+                                <Fingerprint size={18} />
                             </div>
+                            <span className="text-[11px] font-black uppercase tracking-widest">Biometric Security</span>
                         </div>
+                    </div>
 
-                        <div className="h-px bg-gradient-to-r from-transparent via-blue-100 dark:via-slate-700 to-transparent my-4"></div>
+                    <div className="absolute bottom-[-10%] right-[-10%] w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+                </div>
 
-                        {/* Username */}
-                        <div className="relative group">
-                            <label className="text-[9px] font-black text-blue-900/40 dark:text-blue-100/40 uppercase tracking-widest ml-1 mb-1 block">User Identification</label>
-                            <div className="relative">
-                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-blue-500/50 group-focus-within:text-blue-600 transition-colors">
-                                    <User size={18} />
+                {/* Right Side: Form */}
+                <div className="w-full md:w-1/2 p-12 flex flex-col justify-center bg-white/20">
+                    <form onSubmit={handleSubmit} className="space-y-8">
+                        {/* Username Field */}
+                        <div className="space-y-3">
+                            <label className="text-[10px] font-black text-blue-950/40 uppercase tracking-[0.2em] ml-1">Username</label>
+                            <div className="relative group">
+                                <span className="absolute left-5 top-1/2 -translate-y-1/2 text-blue-900/30 group-focus-within:text-blue-600 transition-colors">
+                                    <User size={20} />
                                 </span>
                                 <input
                                     type="text"
-                                    required
-                                    placeholder="Username"
-                                    className="w-full pl-12 pr-4 py-3 bg-blue-50/50 dark:bg-slate-800/50 border border-blue-100 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-800 outline-none transition-all font-semibold text-sm text-blue-900 dark:text-white"
+                                    placeholder="Enter username"
+                                    className="w-full bg-white/50 border border-white rounded-[1.5rem] py-5 pl-14 pr-6 text-blue-950 font-bold text-sm outline-none focus:ring-4 focus:ring-blue-600/10 focus:bg-white transition-all placeholder:text-blue-900/20 shadow-sm"
                                     onChange={(e) => setFormData({ ...formData, username: e.target.value })}
                                 />
                             </div>
                         </div>
 
-                        {/* Password */}
-                        <div className="relative group">
-                            <label className="text-[9px] font-black text-blue-900/40 dark:text-blue-100/40 uppercase tracking-widest ml-1 mb-1 block">Security Password</label>
-                            <div className="relative">
-                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-blue-500/50 group-focus-within:text-blue-600 transition-colors">
-                                    <Lock size={18} />
+                        {/* Password Field */}
+                        <div className="space-y-3">
+                            <label className="text-[10px] font-black text-blue-950/40 uppercase tracking-[0.2em] ml-1">Security Password</label>
+                            <div className="relative group">
+                                <span className="absolute left-5 top-1/2 -translate-y-1/2 text-blue-900/30 group-focus-within:text-blue-600 transition-colors">
+                                    <Lock size={20} />
                                 </span>
                                 <input
                                     type="password"
-                                    required
                                     placeholder="••••••••"
-                                    className="w-full pl-12 pr-4 py-3 bg-blue-50/50 dark:bg-slate-800/50 border border-blue-100 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white dark:focus:bg-slate-800 outline-none transition-all font-semibold text-sm text-blue-900 dark:text-white"
+                                    className="w-full bg-white/50 border border-white rounded-[1.5rem] py-5 pl-14 pr-6 text-blue-950 font-bold text-sm outline-none focus:ring-4 focus:ring-blue-600/10 focus:bg-white transition-all placeholder:text-blue-900/20 shadow-sm"
                                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                                 />
                             </div>
                         </div>
 
-                        {/* Action Bar */}
+                        {/* Submit Button */}
                         <div className="pt-4">
                             <button
                                 type="submit"
-                                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-black uppercase text-xs tracking-[0.2em] shadow-lg shadow-blue-500/40 flex items-center justify-center gap-2 group transition-all hover:scale-[1.02] active:scale-95"
+                                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black uppercase text-xs tracking-[0.2em] py-5 rounded-[1.5rem] shadow-[0_20px_40px_-10px_rgba(37,99,235,0.3)] transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-3 group border border-white/20"
                             >
-                                Authenticate and Enter <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                                Authenticate Access <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
                             </button>
                         </div>
                     </form>
 
-                    {/* Footer Links */}
-                    <div className="mt-8 flex items-center justify-between text-[10px] font-bold text-blue-900/40 dark:text-blue-100/40 uppercase tracking-wider">
-                        <button type="button" className="hover:text-blue-600 transition-colors flex items-center gap-1">
-                            <Globe size={12} /> Language
-                        </button>
-                        <button type="button" className="hover:text-blue-600 transition-colors">Forgot Credentials?</button>
+                    <div className="mt-12 flex justify-center">
+                        <p className="text-[9px] font-black text-blue-950/20 uppercase tracking-[0.4em]">
+                            System v4.0.2 • Secure Connection
+                        </p>
                     </div>
-                </div>
-
-                {/* Bottom Credits */}
-                <div className="mt-6 text-center">
-                    <p className="text-[10px] font-bold text-white/50 uppercase tracking-[0.3em]">
-                        &copy; 2026 NexGen Systems • Powered by AI
-                    </p>
                 </div>
             </div>
         </div>

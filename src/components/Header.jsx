@@ -13,33 +13,33 @@ const Header = () => {
     }, [darkMode]);
 
     return (
-        <div className="bg-blue-600 border-b border-blue-500 shadow-md px-4 md:px-8 py-1 flex items-center justify-between z-30 sticky top-0">
-            {/* Branding */}
+        <div className="bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-slate-800 px-8 py-4 flex items-center justify-between z-30 sticky top-0">
+            {/* Search/Breadcrumb Placeholder */}
             <div className="flex items-center gap-4 flex-1">
-                <h1 className="text-lg font-extrabold text-white tracking-tight flex items-center gap-1 cursor-pointer">
-                    NexGen <span className="bg-white/20 text-white px-2 py-0.5 rounded-md text-xs backdrop-blur-sm border border-white/30">ERP</span>
-                </h1>
+                <div className="text-xs font-bold text-blue-900/40 uppercase tracking-widest flex items-center gap-2">
+                    Dashboard <span className="opacity-30">/</span> <span className="text-blue-600">Overview</span>
+                </div>
             </div>
 
             {/* Right Actions */}
             <div className="flex items-center gap-6">
-                <div className="flex items-center gap-4 text-white">
+                <div className="flex items-center gap-4 text-blue-900 dark:text-gray-100">
                     <div
-                        className="p-2 hover:bg-white/10 rounded-full cursor-pointer transition-colors"
+                        className="p-2 hover:bg-blue-600/10 rounded-full cursor-pointer transition-colors"
                         onClick={() => setDarkMode(!darkMode)}
                     >
                         {darkMode ? <Sun size={20} /> : <Moon size={20} />}
                     </div>
-                    <div className="p-2 hover:bg-white/10 rounded-full cursor-pointer transition-colors">
+                    <div className="p-2 hover:bg-blue-600/10 rounded-full cursor-pointer transition-colors">
                         <Bell size={20} />
                     </div>
-                    <div className="p-2 hover:bg-white/10 rounded-full cursor-pointer transition-colors">
-                        <Cloud size={20} className="text-blue-100" />
+                    <div className="p-2 hover:bg-blue-600/10 rounded-full cursor-pointer transition-colors">
+                        <Cloud size={20} className="text-blue-600 dark:text-blue-400" />
                     </div>
                 </div>
 
                 {/* User Profile */}
-                <div className="flex items-center gap-2 pl-4 border-l border-white/20 cursor-pointer text-white">
+                <div className="flex items-center gap-2 pl-4 border-l border-blue-100 dark:border-slate-800 cursor-pointer text-blue-900 dark:text-gray-100">
                     <img
                         src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
                         alt="User"

@@ -6,27 +6,24 @@
   --font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
 
   /* Colors */
-  --color-sidebar-bg: #1a2b4b;
-  /* Dark Blue */
-
-  --color-sidebar-active: #2a3b5b;
-  --color-bg: #f3f4f6;
-  --color-text: #1f2937;
-  --color-text-muted: #6b7280;
+  --color-sidebar-bg: #122055;
+  --color-sidebar-active: #1b378f;
+  --color-bg: #f0f4ff;
+  --color-text: #1b378f;
+  --color-text-muted: #5c7aff;
   --color-white: #ffffff;
-  --color-primary-blue: #3b82f6;
+  --color-primary-blue: #1d4ed8;
 
-  /* Gradients for Cards */
-  --gradient-product: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  --gradient-ledger: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  --gradient-payment: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-  --gradient-receipt: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  /* Similar to product or adjust */
-  --gradient-backup: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
-  --gradient-calculator: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* Gradients for Cards - Consolidated Blue */
+  --gradient-product: linear-gradient(135deg, #8fa8ff 0%, #1d4ed8 100%);
+  --gradient-ledger: linear-gradient(135deg, #bccaff 0%, #1d4ed8 100%);
+  --gradient-payment: linear-gradient(135deg, #d9e2ff 0%, #1d4ed8 100%);
+  --gradient-receipt: linear-gradient(135deg, #8fa8ff 0%, #1d4ed8 100%);
+  --gradient-backup: linear-gradient(135deg, #d9e2ff 0%, #1d4ed8 100%);
+  --gradient-calculator: linear-gradient(135deg, #5c7aff 0%, #1d4ed8 100%);
 
   /* Sidebar Gradient */
-  --gradient-sidebar: linear-gradient(180deg, #1e3a8a 0%, #1e40af 100%);
+  --gradient-sidebar: linear-gradient(180deg, #1b378f 0%, #122055 100%);
 }
 
 * {
@@ -114,6 +111,74 @@ body {
 
 
 /* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-fill-mode: forwards;
+}
+
+.fade-in {
+  animation-name: fadeIn;
+}
+
+.zoom-in {
+  animation-name: zoomIn;
+}
+
+.slide-in-up {
+  animation-name: slideInUp;
+}
+
+.duration-300 {
+  animation-duration: 300ms;
+}
+
 @keyframes fadeInDown {
   from {
     opacity: 0;
@@ -155,4 +220,45 @@ body {
   /* IE and Edge */
   scrollbar-width: none;
   /* Firefox */
+}
+
+@keyframes pulse-shadow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(251, 146, 60, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(251, 146, 60, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(251, 146, 60, 0);
+  }
+}
+
+.shadow-pulse {
+  animation: pulse-shadow 2s infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
 }
